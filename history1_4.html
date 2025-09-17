@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Первобытное общество - Полный интерактивный воркбук</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #8B4513, #DEB887);
+            color: #2F1B14;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            background: linear-gradient(45deg, #D2691E, #CD853F);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            color: #FFF8DC;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+        }
+        
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .tab-button {
+            background: #8B4513;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .tab-button:hover, .tab-button.active {
+            background: #A0522D;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+        
+        .tab-content {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .memory-game {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .memory-card {
+            background: linear-gradient(45deg, #DEB887, #F4A460);
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 3px solid #8B4513;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .memory-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        
+        .memory-card.flipped {
+            background: linear-gradient(45deg, #90EE90, #98FB98);
+            border-color: #228B22;
+        }
+        
+        .memory-card.matched {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            border-color: #FF8C00;
+            animation: celebration 0.6s ease-in-out;
+        }
+        
+        @keyframes celebration {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1) rotate(5deg); }
+        }
+        
+        .card-content {
+            transition: opacity 0.3s;
+        }
+        
+        .quiz-question {
+            background: linear-gradient(45deg, #E6E6FA, #D8BFD8);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            border-left: 5px solid #9370DB;
+        }
+        
+        .quiz-options {
+            list-style: none;
+            margin-top: 15px;
+        }
+        
+        .quiz-options li {
+            background: #F0F8FF;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 2px solid #B0C4DE;
+            transition: all 0.3s;
+        }
+        
+        .quiz-options li:hover {
+            background: #E0F6FF;
+            border-color: #4169E1;
+            transform: translateX(10px);
+        }
+        
+        .quiz-options li.correct {
+            background: #90EE90;
+            border-color: #32CD32;
+        }
+        
+        .quiz-options li.incorrect {
+            background: #FFB6C1;
+            border-color: #DC143C;
+        }
+        
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: #8B4513;
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin: 30px 0;
+            padding: 0 30px;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            text-align: right;
+            padding-right: 50%;
+        }
+        
+        .timeline-item:nth-child(even) {
+            text-align: left;
+            padding-left: 50%;
+        }
+        
+        .timeline-content {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border: 3px solid #D2691E;
+            position: relative;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            background: #D2691E;
+            border-radius: 50%;
+            transform: translateX(-50%);
+            border: 4px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+        
+        .fill-blanks {
+            background: #FFF8DC;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            border: 2px dashed #8B4513;
+        }
+        
+        .blank {
+            display: inline-block;
+            min-width: 100px;
+            border-bottom: 2px solid #8B4513;
+            margin: 0 5px;
+            padding: 2px 8px;
+            background: white;
+            border-radius: 5px;
+        }
+        
+        .blank input {
+            border: none;
+            background: transparent;
+            font-size: inherit;
+            text-align: center;
+            width: 100%;
+            font-weight: bold;
+            color: #8B4513;
+        }
+        
+        .blank input:focus {
+            outline: none;
+            background: #FFFACD;
+        }
+        
+        .check-button, .reset-button {
+            background: #32CD32;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin: 10px 5px;
+            transition: all 0.3s;
+        }
+        
+        .reset-button {
+            background: #FF6347;
+        }
+        
+        .check-button:hover {
+            background: #228B22;
+            transform: translateY(-2px);
+        }
+        
+        .reset-button:hover {
+            background: #DC143C;
+            transform: translateY(-2px);
+        }
+        
+        .score {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #8B4513;
+            margin: 20px 0;
+            padding: 15px;
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+        .section-header {
+            background: linear-gradient(45deg, #CD853F, #D2691E);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin: 25px 0 15px 0;
+            font-size: 1.4em;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .interactive-list {
+            background: #F5F5DC;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        
+        .interactive-list ul {
+            list-style: none;
+        }
+        
+        .interactive-list li {
+            background: white;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #8B4513;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .interactive-list li:hover {
+            background: #FFFACD;
+            transform: translateX(10px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #E0E0E0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(45deg, #32CD32, #90EE90);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .info-card {
+            background: linear-gradient(45deg, #E0F6FF, #F0F8FF);
+            border: 2px solid #87CEEB;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        
+        .info-card h4 {
+            color: #4682B4;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        
+        .clickable-info {
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .clickable-info:hover {
+            background: #F0F8FF;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .expanded {
+            background: #FFFACD !important;
+            border-color: #DAA520 !important;
+        }
+        
+        .detail-text {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(255,255,255,0.8);
+            border-radius: 10px;
+            font-style: italic;
+        }
+        
+        .detail-text.show {
+            display: block;
+            animation: slideDown 0.3s ease-in;
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; max-height: 0; }
+            to { opacity: 1; max-height: 200px; }
+        }
+        
+        .knowledge-section {
+            background: #F0F8FF;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            border: 3px solid #4169E1;
+        }
+        
+        .knowledge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 20px;
+            }
+            
+            .timeline-item {
+                padding-left: 50px !important;
+                padding-right: 20px !important;
+                text-align: left !important;
+            }
+            
+            .timeline-item::before {
+                left: 20px !important;
+                transform: none !important;
+            }
+            
+            .memory-game {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .knowledge-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🦕 ПЕРВОБЫТНОЕ ОБЩЕСТВО 🏹</h1>
+            <p>Полный интерактивный курс подготовки к тесту</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="overallProgress"></div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="showTab('memory')">📱 Мемори-карточки</button>
+            <button class="tab-button" onclick="showTab('timeline')">⏰ Временная линия</button>
+            <button class="tab-button" onclick="showTab('knowledge')">📖 База знаний</button>
+            <button class="tab-button" onclick="showTab('quiz')">🎯 Квиз</button>
+            <button class="tab-button" onclick="showTab('blanks')">✏️ Заполни пропуски</button>
+        </div>
+
+        <!-- МЕМОРИ-КАРТОЧКИ -->
+        <div class="tab-content active" id="memory">
+            <div class="section-header">🧠 МЕМОРИ-КАРТОЧКИ</div>
+            <p>Нажимай на карточки, чтобы найти пары "вопрос-ответ"!</p>
+            
+            <div class="score">Очки: <span id="memoryScore">0</span> | Попытки: <span id="memoryAttempts">0</span></div>
+            <button class="reset-button" onclick="resetMemoryGame()">🔄 Новая игра</button>
+            
+            <div class="memory-game" id="memoryCards"></div>
+        </div>
+
+        <!-- ВРЕМЕННАЯ ЛИНИЯ -->
+        <div class="tab-content" id="timeline">
+            <div class="section-header">⏰ ПУТЕШЕСТВИЕ ВО ВРЕМЕНИ</div>
+            <p>Проследи полную эволюцию человека и развитие общества!</p>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>6,5-1 млн лет назад</h3>
+                        <h4>АВСТРАЛОПИТЕК</h4>
+                        <p>"Южная обезьяна" - предшественник людей</p>
+                        <p>📍 Южная Африка, 1924 год</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>2,5 млн лет назад</h3>
+                        <h4>ЧЕЛОВЕК УМЕЛЫЙ (Хомо Хабилис)</h4>
+                        <p>Первый использовал орудия труда (камни, палки)</p>
+                        <p>📍 Олдувайское ущелье, Луис Лики (1960)</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>1 млн лет назад</h3>
+                        <h4>ПИТЕКАНТРОП + СИНАНТРОП</h4>
+                        <p>"Обезьяночеловек" - умел делать ножи, рубила</p>
+                        <p>📍 Остров Ява (Дюбуа) + Китай (1929)</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>300-40 тыс лет назад</h3>
+                        <h4>НЕАНДЕРТАЛЕЦ</h4>
+                        <p>Мозг как у современного человека, жили в пещерах</p>
+                        <p>📍 Долина Неандерталь, Германия (1856)</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>40 тыс лет назад</h3>
+                        <h4>КРОМАНЬОНЕЦ + ДЕНИСОВЦЫ</h4>
+                        <p>Человек современного вида + родственная ветвь в России</p>
+                        <p>📍 Франция (Кро-Маньон) + Алтай (Денисова пещера)</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>70-15 тыс лет назад</h3>
+                        <h4>ЛЕДНИКОВЫЙ ПЕРИОД</h4>
+                        <p>Суровый климат, мамонты, основное занятие - охота</p>
+                        <p>🧊 Шкуры животных как одежда, строительство жилищ</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>10 тыс лет назад</h3>
+                        <h4>НЕОЛИТИЧЕСКАЯ РЕВОЛЮЦИЯ</h4>
+                        <p>Земледелие, скотоводство, ремесла, керамика</p>
+                        <p>🌾 Производящее хозяйство, первые поселки</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>4-2 тыс лет до н.э.</h3>
+                        <h4>ВЕК МЕТАЛЛОВ</h4>
+                        <p>Энеолит (медь) → Бронзовый век → Железный век</p>
+                        <p>⚒️ Развитие ремесел, торговых путей, неравенства</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- БАЗА ЗНАНИЙ -->
+        <div class="tab-content" id="knowledge">
+            <div class="section-header">📖 ПОЛНАЯ БАЗА ЗНАНИЙ</div>
+            
+            <!-- Древние люди -->
+            <div class="knowledge-section">
+                <h3>🧑‍🤝‍🧑 ДРЕВНИЕ ЛЮДИ - КТО ТАКИЕ?</h3>
+                <div class="knowledge-grid">
+                    <div class="info-card clickable-info" onclick="toggleDetail(this)">
+                        <h4>Теория эволюции</h4>
+                        <p><strong>Чарлз Дарвин</strong> (XIX век) - английский ученый</p>
+                        <div class="detail-text">
+                            Впервые сформулировал теорию эволюции путем естественного отбора. 
+                            Предположил, что человек произошел от обезьяноподобных существ.
+                        </div>
+                    </div>
+                    
+                    <div class="info-card clickable-info" onclick="toggleDetail(this)">
+                        <h4>Все виды древних людей</h4>
+                        <p>Австралопитек → Хомо хабилис → Питекантроп → Синантроп → Неандерталец → Кроманьонец</p>
+                        <div class="detail-text">
+                            <strong>Австралопитек:</strong> "южная обезьяна" (6,5-1 млн лет)<br>
+                            <strong>Хомо хабилис:</strong> "человек умелый" (2,5 млн лет)<br>
+                            <strong>Питекантроп:</strong> "обезьяночеловек" (1 млн лет)<br>
+                            <strong>Синантроп:</strong> "китайский человек" (найден в 1929)<br>
+                            <strong>Неандерталец:</strong> мозг как у современного (300-40 тыс лет)<br>
+                            <strong>Кроманьонец:</strong> человек современного вида (40 тыс лет)
+                        </div>
+                    </div>
+                    
+                    <div class="info-card clickable-info" onclick="toggleDetail(this)">
+                        <h4>Денисовцы в России</h4>
+                        <p>Особая ветвь людей, жили одновременно с неандертальцами</p>
+                        <div class="detail-text">
+                            Жили на востоке территории России и в Восточной Азии. 
+                            Названы по Денисовой пещере на Алтае. Темнокожие, темноволосые, темноглазые.
+                            Открытие считается крупнейшим достижением археологии.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Стоянки России -->
+            <div class="knowledge-section">
+                <h3>🏛️ ДРЕВНИЕ СТОЯНКИ РОССИИ</h3>
+                <div class="knowledge-grid">
+                    <div class="info-card clickable-info" onclick="toggleDetail(this)">
+                        <h4>Костёнки (Воронежская область)</h4>
+                        <p><strong>45 тысяч лет назад</strong> - древнейшая в России!</p>
+                        <div class="detail-text">
+                            Раньше, чем в Западной Европе! Орудия из бивня мамонта, "Венера из Костёнок" 
+                            (хранится в Эрмитаже). Исследовал <strong>Петр Ефименко</strong> в 1923 году - 
+                            доказал оседлый образ жизни охотников на мамонта.
+                        </div>
+                    </div>
+                    
+                    <div class="info-card clickable-info" onclick="toggleDetail(this)">
+                        <h4>Другие важные стоянки</h4>
+                        <p>Сунгирь, Хотылёво, Авдеевская, Гагаринская, Зарайская</p>
+                        <div class="detail-text">
+                            <strong>Сунгирь</strong> (Владимир, 25 тыс лет) - "Сунгирская лошадка"<br>
+                            <strong>Хотылёво 2</strong> (Брянская область, 26 тыс лет)<br>
+                            <strong>Авдеевская</strong> (Курская область, 25 тыс лет)<br>
+                            <strong>Гагаринская</strong> (Липецкая область, 24 тыс лет)<br>
+                            <strong>Зарайская</strong> (Московская область, 23 тыс лет)
+                        </div>
+                    </div>
+                    
+                    <div class="info-card clickable-info" onclick="toggleDetail(this)">
+                        <h4>Капова пещера (Шульган-Таш)</h4>
+                        <p>Башкирия - наскальные рисунки 14 тысяч лет назад</p>
+                        <div class="detail-text">
+                            Более 170 рисунков! Сенсация - до середины XX века считалось, 
+                            что наскальная живопись есть только во Франции и Испании.
+                            Краски из угля, мела, жира, крови животных.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Занятия -->
+            <div class="knowledge-section">
+                <h3>🎯 ЧЕМ ЗАНИМАЛИСЬ ДРЕВНИЕ ЛЮДИ?</h3>
+                <div class="knowledge-grid">
+                    <div class="info-card clickable-info" onclick="toggleDetail(this)">
+                        <h4>Присваивающее хозяйство</h4>
+                        <p><strong>Охота + Собирательство + Рыболовство</strong></p>
+                        <div class="detail-text">
+                            Брали готовое у природы. Охота - коллективная, в основном мужчины.
+                            Собирательство (ягоды, грибы, коренья) - женщины. 
+                            Рыболовство - сети, гарпуны с наконечниками.
+                        </div>
+                    </div>
+                    
+                    <div class="info-card clickable-info" onclick="toggleDetail(this)">
+                        <h4>Производящее хозяйство (неолит)</h4>
+                        <p><strong>Земледелие + Скотоводство + Ремесла</strong></p>
+                        <div class="detail-text">
+                            Сами создавали необходимое! Заметили: зерна прорастают → стали сажать.
+                            Орудия: мотыги, жатвенные ножи, деревянный плуг.
+                            Ремесла: керамика, ткачество, обработка металлов.
+                        </div>
+                    </div>
+                    
+                    <div class="info-card clickable-info" onclick="toggleDetail(this)">
+                        <h4>Огонь - великое открытие!</h4>
+                        <p>Приготовление пищи, обогрев, защита, освещение</p>
+                        <div class="detail-text">
+                            Сначала поддерживали от молний (толщина слоя золы под Пекином - 6 метров!).
+                            Потом научились добывать трением и высеканием искр.
+                            Использовали на охоте для загона животных.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Животные -->
+            <div class="knowledge-section">
+                <h3>🐕 КАКИХ ЖИВОТНЫХ ПРИРУЧИЛИ?</h3>
+                <div class="interactive-list">
+                    <ul>
+                        <li onclick="highlightAnimal(this)"><strong>СОБАКА</strong> - первое прирученное животное (мезолит), помощник на охоте</li>
+                        <li onclick="highlightAnimal(this)"><strong>КОЗЫ и ОВЦЫ</strong> - для мяса, молока, шерсти (неолит)</li>
+                        <li onclick="highlightAnimal(this)"><strong>СВИНЬИ</strong> - для получения мяса</li>
+                        <li onclick="highlightAnimal(this)"><strong>КОРОВЫ</strong> - для мяса, молока, кожи</li>
+                        <li onclick="highlightAnimal(this)"><strong>ОСЛЫ</strong> - для перевозки грузов, тягловая сила</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h4>Почему приручали животных?</h4>
+                    <p>Постоянный источник пищи (не зависели от удачной охоты) + сырье для одежды и орудий + помощь в работе</p>
+                </div>
+            </div>
+
+            <!-- Верования и искусство -->
+            <div class="knowledge-section">
+                <h3>🎨 ВЕРОВАНИЯ И ИСКУССТВО</h3>
+                <div class="knowledge-grid">
+                    <div class="info-card clickable-info" onclick="toggleDetail(this)">
+                        <h4>Религиозные представления</h4>
+                        <p>Душа, загробный мир, духи природы, тотемизм</p>
+                        <div class="detail-text">
+                            <strong>Душа:</strong> у каждого человека есть душа, после смерти переселяется в загробный мир<br>
+                            <strong>Тотемизм:</strong> вера в происхождение от животных-предков<br>
+                            <strong>Духи:</strong> все в природе имеет душу (горы, деревья, животные)<br>
+                            <strong>Шаманы:</strong> люди с особыми способностями, проводили обряды
+                        </div>
+                    </div>
+                    
+                    <div class="info-card clickable-info" onclick="toggleDetail(this)">
+                        <h4>Произведения искусства</h4>
+                        <p>Наскальная живопись, скульптуры, петроглифы</p>
+                        <div class="detail-text">
+                            <strong>Альтамира</strong> (Испания) - открыла девочка Мария де Саутуола<br>
+                            <strong>Петроглифы Карелии</strong> - Онежское озеро, Залавруга, более 1000 изображений<br>
+                            <strong>Шигирский идол</strong> - древнейшая деревянная скульптура в мире (9 метров!)<br>
+                            <strong>Древний мост</strong> у Сергиева Посада - 7,5 тыс лет, из березовых бревен без гвоздей
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Общество -->
+            <div class="knowledge-section">
+                <h3>🏘️ КАК МЕНЯЛОСЬ ОБЩЕСТВО?</h3>
+                <div class="knowledge-grid">
+                    <div class="info-card clickable-info" onclick="toggleDetail(this)">
+                        <h4>Родовая → Соседская община</h4>
+                        <p>От коллектива родственников к семьям-соседям</p>
+                        <div class="detail-text">
+                            <strong>Родовая:</strong> кровные родственники, общее хозяйство, равное распределение<br>
+                            <strong>Соседская:</strong> семьи-соседи, каждая семья ведет отдельное хозяйство<br>
+                            <strong>Племя:</strong> несколько родов, общая территория, язык, вождь
+                        </div>
+                    </div>
+                    
+                    <div class="info-card clickable-info" onclick="toggleDetail(this)">
+                        <h4>Появление неравенства</h4>
+                        <p>Излишки урожая → богатые и бедные семьи</p>
+                        <div class="detail-text">
+                            <strong>Причины:</strong> излишки продуктов, развитие обмена и торговли, захват добычи<br>
+                            <strong>Знать:</strong> старейшины, вожди, шаманы - лучшие участки, большие стада<br>
+                            <strong>Торговые пути:</strong> маршруты между общинами на сотни километров<br>
+                            <strong>Изобретение колеса</strong> (4-е тыс. до н.э.) - первые повозки
+                        </div>
+                    </div>
+                    
+                    <div class="info-card clickable-info" onclick="toggleDetail(this)">
+                        <h4>Века металлов</h4>
+                        <p>Энеолит → Бронзовый → Железный век</p>
+                        <div class="detail-text">
+                            <strong>Энеолит (медь):</strong> 4-е тысячелетие до н.э., медь + камень<br>
+                            <strong>Бронзовый век:</strong> 3-2-е тысячелетия, сплав меди с оловом<br>
+                            <strong>Железный век:</strong> 2-е тысячелетие, самые прочные орудия<br>
+                            <strong>Аркаим</strong> - укрепленное поселение бронзового века, ровесник пирамид
+                        </div>
+                    </div>
+                    
+                    <div class="info-card clickable-info" onclick="toggleDetail(this)">
+                        <h4>Расы человечества</h4>
+                        <p>4 основные расы: европеоидная, монголоидная, негроидная, австралоидная</p>
+                        <div class="detail-text">
+                            Формировались при приспособлении к разному климату.
+                            Недостаток/избыток солнца, холод/жара → изменения во внешности.
+                            <strong>Все расы равны по возможностям развития!</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Знания древних -->
+            <div class="knowledge-section">
+                <h3>🧠 ЗНАНИЯ ДРЕВНИХ ЛЮДЕЙ</h3>
+                <div class="knowledge-grid">
+                    <div class="info-card">
+                        <h4>Медицинские знания</h4>
+                        <p>Останавливали кровотечения, лечили раны, вправляли вывихи, знали лекарственные растения и противоядия</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h4>Астрономические наблюдения</h4>
+                        <p>Связывали смену времен года с движением солнца и созвездий. Первые календари: Мальта (Иркутск), Мезин (Чернигов), Гонцы</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h4>Математика и измерения</h4>
+                        <p>Считали на пальцах рук (до 10), больших чисел - пальцы ног. Измеряли частями тела: ступня, локоть, палец. Большие расстояния - полетом стрелы или днями пути</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- КВИЗ -->
+        <div class="tab-content" id="quiz">
+            <div class="section-header">🎯 ПРОВЕРЬ СЕБЯ!</div>
+            <div class="score">Правильных ответов: <span id="quizScore">0</span> из <span id="quizTotal">0</span></div>
+            <div id="quizContainer"></div>
+            <button class="reset-button" onclick="resetQuiz()">🔄 Начать заново</button>
+        </div>
+
+        <!-- ЗАПОЛНИ ПРОПУСКИ -->
+        <div class="tab-content" id="blanks">
+            <div class="section-header">✏️ ЗАПОЛНИ ПРОПУСКИ</div>
+            
+            <div class="fill-blanks">
+                <p><strong>1.</strong> Теорию эволюции сформулировал английский ученый <span class="blank"><input type="text" data-answer="дарвин"></span>.</p>
+            </div>
+            
+            <div class="fill-blanks">
+                <p><strong>2.</strong> Первое прирученное животное - это <span class="blank"><input type="text" data-answer="собака"></span>.</p>
+            </div>
+            
+            <div class="fill-blanks">
+                <p><strong>3.</strong> Древнейшая стоянка в России называется <span class="blank"><input type="text" data-answer="костёнки"></span> и находится в <span class="blank"><input type="text" data-answer="воронежской"></span> области.</p>
+            </div>
+            
+            <div class="fill-blanks">
+                <p><strong>4.</strong> Кроманьонцы были найдены во <span class="blank"><input type="text" data-answer="франции"></span> в пещере <span class="blank"><input type="text" data-answer="кро-маньон"></span>.</p>
+            </div>
+            
+            <div class="fill-blanks">
+                <p><strong>5.</strong> Древние люди занимались <span class="blank"><input type="text" data-answer="охотой"></span>, <span class="blank"><input type="text" data-answer="собирательством"></span> и <span class="blank"><input type="text" data-answer="рыболовством"></span>.</p>
+            </div>
+            
+            <div class="fill-blanks">
+                <p><strong>6.</strong> В неолите приручили <span class="blank"><input type="text" data-answer="коз"></span>, <span class="blank"><input type="text" data-answer="овец"></span>, <span class="blank"><input type="text" data-answer="свиней"></span> и <span class="blank"><input type="text" data-answer="коров"></span>.</p>
+            </div>
+            
+            <div class="fill-blanks">
+                <p><strong>7.</strong> "Человек умелый" по-латински называется <span class="blank"><input type="text" data-answer="хомо хабилис"></span>.</p>
+            </div>
+            
+            <div class="fill-blanks">
+                <p><strong>8.</strong> Денисовцы названы по <span class="blank"><input type="text" data-answer="денисовой"></span> пещере на <span class="blank"><input type="text" data-answer="алтае"></span>.</p>
+            </div>
+            
+            <div class="fill-blanks">
+                <p><strong>9.</strong> Советский археолог <span class="blank"><input type="text" data-answer="ефименко"></span> исследовал Костёнки в <span class="blank"><input type="text" data-answer="1923"></span> году.</p>
+            </div>
+            
+            <div class="fill-blanks">
+                <p><strong>10.</strong> Ледниковый период длился с <span class="blank"><input type="text" data-answer="70"></span> до <span class="blank"><input type="text" data-answer="15"></span> тысяч лет назад.</p>
+            </div>
+            
+            <button class="check-button" onclick="checkBlanks()">✅ Проверить</button>
+            <button class="reset-button" onclick="resetBlanks()">🔄 Очистить</button>
+            
+            <div class="score" id="blanksResult" style="display:none;"></div>
+        </div>
+    </div>
+
+    <script>
+        // Данные для мемори-игры (расширенные)
+        const memoryData = [
+            { question: "Кто сформулировал теорию эволюции?", answer: "Чарлз Дарвин" },
+            { question: "Как назывался первый человек умелый?", answer: "Хомо хабилис" },
+            { question: "Где нашли питекантропа?", answer: "Остров Ява (Эжен Дюбуа)" },
+            { question: "Где нашли синантропа?", answer: "Китай в 1929 году" },
+            { question: "Когда появился кроманьонец?", answer: "40 тысяч лет назад" },
+            { question: "Что такое денисовцы?", answer: "Люди, жившие в России одновременно с неандертальцами" },
+            { question: "Первое прирученное животное?", answer: "Собака" },
+            { question: "Древнейшая стоянка в России?", answer: "Костёнки (45 тысяч лет назад)" },
+            { question: "Кто исследовал Костёнки?", answer: "Петр Ефименко в 1923 году" },
+            { question: "Где находятся наскальные рисунки в России?", answer: "Капова пещера (Шульган-Таш) в Башкирии" },
+            { question: "Три главных занятия древних людей?", answer: "Охота, собирательство, рыболовство" },
+            { question: "Что такое неолит?", answer: "Новый каменный век (10 тысяч лет назад)" },
+            { question: "Каких животных приручили в неолите?", answer: "Коз, овец, свиней, коров, ослов" },
+            { question: "Периоды каменного века?", answer: "Палеолит → Мезолит → Неолит" },
+            { question: "Века металлов по порядку?", answer: "Энеолит → Бронзовый → Железный" },
+            { question: "Когда был ледниковый период?", answer: "70-15 тысяч лет назад" },
+            { question: "Глава племени назывался?", answer: "Вождь" },
+            { question: "Что такое тотемизм?", answer: "Вера в происхождение от животных-предков" },
+            { question: "Кто такие шаманы?", answer: "Люди с особыми способностями, общались с духами" },
+            { question: "Сколько основных рас человечества?", answer: "4: европеоидная, монголоидная, негроидная, австралоидная" }
+        ];
+
+        // Данные для квиза (обновленные)
+        const quizData = [
+            {
+                question: "Какой человек назывался древним?",
+                options: ["Только кроманьонец", "Австралопитек, питекантроп, синантроп, неандерталец, кроманьонец", "Только неандерталец", "Только питекантроп"],
+                correct: 1
+            },
+            {
+                question: "Чем в основном занимались древние люди?",
+                options: ["Только земледелием", "Охотой, собирательством, рыболовством", "Только охотой", "Торговлей"],
+                correct: 1
+            },
+            {
+                question: "Какое животное было приручено первым?",
+                options: ["Коза", "Корова", "Собака", "Овца"],
+                correct: 2
+            },
+            {
+                question: "Где находится древнейшая стоянка России?",
+                options: ["Костёнки (Воронежская область)", "Сунгирь (Владимир)", "Капова пещера (Башкирия)", "Москва"],
+                correct: 0
+            },
+            {
+                question: "Кто исследовал стоянку Костёнки?",
+                options: ["Луис Лики", "Эжен Дюбуа", "Петр Ефименко", "Чарлз Дарвин"],
+                correct: 2
+            },
+            {
+                question: "Что означает 'неолит'?",
+                options: ["Старый каменный век", "Бронзовый век", "Железный век", "Новый каменный век"],
+                correct: 3
+            },
+            {
+                question: "Где жили денисовцы?",
+                options: ["Только в Африке", "В России и Восточной Азии", "Только в Европе", "Только в Америке"],
+                correct: 1
+            },
+            {
+                question: "Когда был ледниковый период?",
+                options: ["100-50 тысяч лет назад", "70-15 тысяч лет назад", "200-100 тысяч лет назад", "50-20 тысяч лет назад"],
+                correct: 1
+            }
+        ];
+
+        let memoryScore = 0;
+        let memoryAttempts = 0;
+        let flippedCards = [];
+        let matchedPairs = 0;
+
+        let quizScore = 0;
+        let quizAnswered = [];
+
+        // Функции для табов
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+            
+            updateProgress();
+        }
+
+        // Функция для раскрытия деталей
+        function toggleDetail(element) {
+            const detail = element.querySelector('.detail-text');
+            element.classList.toggle('expanded');
+            detail.classList.toggle('show');
+        }
+
+        // Функция для подсветки животных
+        function highlightAnimal(element) {
+            document.querySelectorAll('.interactive-list li').forEach(li => {
+                li.style.background = 'white';
+            });
+            element.style.background = '#90EE90';
+            setTimeout(() => {
+                element.style.background = 'white';
+            }, 2000);
+        }
+
+        // Инициализация мемори-игры
+        function initMemoryGame() {
+            const container = document.getElementById('memoryCards');
+            const cards = [];
+            
+            // Берем первые 10 пар для игры
+            memoryData.slice(0, 10).forEach((item, index) => {
+                cards.push({ content: item.question, type: 'question', pairId: index });
+                cards.push({ content: item.answer, type: 'answer', pairId: index });
+            });
+            
+            // Перемешиваем карточки
+            for (let i = cards.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [cards[i], cards[j]] = [cards[j], cards[i]];
+            }
+            
+            container.innerHTML = '';
+            cards.forEach((card, index) => {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'memory-card';
+                cardElement.dataset.cardId = index;
+                cardElement.dataset.pairId = card.pairId;
+                cardElement.innerHTML = `<div class="card-content">${card.content}</div>`;
+                cardElement.onclick = () => flipCard(cardElement, card);
+                container.appendChild(cardElement);
+            });
+        }
+
+        function flipCard(cardElement, cardData) {
+            if (cardElement.classList.contains('flipped') || cardElement.classList.contains('matched') || flippedCards.length >= 2) {
+                return;
+            }
+            
+            cardElement.classList.add('flipped');
+            flippedCards.push({ element: cardElement, data: cardData });
+            
+            if (flippedCards.length === 2) {
+                memoryAttempts++;
+                document.getElementById('memoryAttempts').textContent = memoryAttempts;
+                
+                setTimeout(() => {
+                    checkMatch();
+                }, 1000);
+            }
+        }
+
+        function checkMatch() {
+            const [card1, card2] = flippedCards;
+            
+            if (card1.data.pairId === card2.data.pairId) {
+                card1.element.classList.add('matched');
+                card2.element.classList.add('matched');
+                memoryScore += 10;
+                matchedPairs++;
+                
+                if (matchedPairs === 10) {
+                    setTimeout(() => {
+                        alert('🎉 Поздравляем! Все пары найдены!');
+                    }, 500);
+                }
+            } else {
+                card1.element.classList.remove('flipped');
+                card2.element.classList.remove('flipped');
+            }
+            
+            document.getElementById('memoryScore').textContent = memoryScore;
+            flippedCards = [];
+        }
+
+        function resetMemoryGame() {
+            memoryScore = 0;
+            memoryAttempts = 0;
+            matchedPairs = 0;
+            flippedCards = [];
+            document.getElementById('memoryScore').textContent = 0;
+            document.getElementById('memoryAttempts').textContent = 0;
+            initMemoryGame();
+        }
+
+        // Инициализация квиза
+        function initQuiz() {
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = '';
+            quizScore = 0;
+            quizAnswered = [];
+            
+            quizData.forEach((quiz, index) => {
+                const quizElement = document.createElement('div');
+                quizElement.className = 'quiz-question';
+                
+                const optionsHTML = quiz.options.map((option, optIndex) => 
+                    `<li onclick="selectAnswer(${index}, ${optIndex})" data-question="${index}" data-option="${optIndex}">${option}</li>`
+                ).join('');
+                
+                quizElement.innerHTML = `
+                    <h3>Вопрос ${index + 1}</h3>
+                    <p><strong>${quiz.question}</strong></p>
+                    <ul class="quiz-options">
+                        ${optionsHTML}
+                    </ul>
+                `;
+                
+                container.appendChild(quizElement);
+            });
+            
+            document.getElementById('quizTotal').textContent = quizData.length;
+            document.getElementById('quizScore').textContent = 0;
+        }
+
+        function selectAnswer(questionIndex, optionIndex) {
+            if (quizAnswered.includes(questionIndex)) return;
+            
+            const questionElement = document.querySelector(`[data-question="${questionIndex}"]`).parentElement;
+            const options = questionElement.querySelectorAll('li');
+            const correct = quizData[questionIndex].correct;
+            
+            options.forEach((option, index) => {
+                if (index === correct) {
+                    option.classList.add('correct');
+                } else if (index === optionIndex && index !== correct) {
+                    option.classList.add('incorrect');
+                }
+                option.style.pointerEvents = 'none';
+            });
+            
+            if (optionIndex === correct) {
+                quizScore++;
+            }
+            
+            quizAnswered.push(questionIndex);
+            document.getElementById('quizScore').textContent = quizScore;
+        }
+
+        function resetQuiz() {
+            initQuiz();
+        }
+
+        // Проверка пропусков
+        function checkBlanks() {
+            const inputs = document.querySelectorAll('.blank input');
+            let correct = 0;
+            let total = inputs.length;
+            
+            inputs.forEach(input => {
+                const userAnswer = input.value.toLowerCase().trim();
+                const correctAnswer = input.dataset.answer.toLowerCase();
+                
+                if (userAnswer === correctAnswer) {
+                    input.style.background = '#90EE90';
+                    input.style.color = '#006400';
+                    correct++;
+                } else {
+                    input.style.background = '#FFB6C1';
+                    input.style.color = '#8B0000';
+                }
+            });
+            
+            const result = document.getElementById('blanksResult');
+            result.innerHTML = `Правильно: ${correct} из ${total} (${Math.round(correct/total*100)}%)`;
+            result.style.display = 'block';
+        }
+
+        function resetBlanks() {
+            const inputs = document.querySelectorAll('.blank input');
+            inputs.forEach(input => {
+                input.value = '';
+                input.style.background = 'white';
+                input.style.color = '#8B4513';
+            });
+            document.getElementById('blanksResult').style.display = 'none';
+        }
+
+        // Обновление прогресса
+        function updateProgress() {
+            const progress = Math.min((memoryScore + quizScore * 5 + matchedPairs * 3), 100);
+            document.getElementById('overallProgress').style.width = progress + '%';
+        }
+
+        // Инициализация при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            initMemoryGame();
+            initQuiz();
+        });
+    </script>
+</body>
+</html>
